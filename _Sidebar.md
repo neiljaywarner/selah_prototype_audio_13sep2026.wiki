@@ -9,6 +9,7 @@
 **🌿 Product & Ministry**
 - [Product & Ministry Home](Product-and-Ministry-Home)
 - [User Feedback & Prayer Triage](User-Feedback-and-Private-Triage)
+- [Data-Driven Ministry Insights](Data-Driven-Decisions-and-Insights)
 
 ---
 

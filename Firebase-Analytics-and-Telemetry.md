@@ -2,16 +2,75 @@
 
 > **Firebase Project**: `selahwordapp`  
 > **GA4 Web Measurement ID**: `G-7LFS54TTFM`  
-> **Android Package**: `com.example.selah_prototype_audio_13sep2026`
+> **Android Package**: `com.example.selah_prototype_audio_13sep2026`  
+> **Console Quick Link**: [Firebase Analytics Realtime](https://console.firebase.google.com/project/selahwordapp/analytics/realtime) | [GA4 Dashboard](https://analytics.google.com/)
 
 ---
 
-## 📊 Telemetry Architecture
+## 📊 Telemetry Architecture: Web & Android Parity
 
-Selah implements real-time event tracking across Web and Mobile:
-- **Web App**: Direct `dart:js_interop` bridge dispatching to Google Analytics (`gtag.js`).
-- **Android**: Native Firebase Analytics SDK with real-time debug mode.
-- **iOS**: Deferred to tracked GitHub Issue [#86](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026/issues/86).
+Selah unifies mobile and web analytics into a single data stream under Firebase and Google Analytics 4 (GA4):
+
+```mermaid
+graph TD
+    subgraph Web App
+        WA[Flutter Web App] -->|dart:js_interop| GT[gtag.js / G-7LFS54TTFM]
+        GT -->|HTTPS| GA4[Google Analytics 4 & Firebase]
+    end
+
+    subgraph Android App
+        AA[Flutter Android App] -->|Platform Channel| SDK[Firebase Analytics SDK]
+        SDK -->|Google Play Services| GA4
+    end
+
+    subgraph Console Dashboards
+        GA4 --> RT[Firebase Realtime Dashboard]
+        GA4 --> OV[Firebase Analytics Overview]
+        GA4 --> DV[DebugView Live Stream]
+    end
+```
+
+### 🌐 Will Web Work Tomorrow as Well as Android?
+**Yes!** Both platforms stream into the exact same Firebase Analytics container:
+- **Android**: Events dispatched via native Google Play Services Firebase Analytics SDK.
+- **Web**: Events dispatched via `gtag.js` loaded in `web/index.html` with measurement ID `G-7LFS54TTFM`, bridged via Dart interop in `lib/src/core/analytics/web_gtag_helper_web.dart`.
+- When users visit the [Staging Web Preview](https://selahword--preview-v0-3-1-a15pcecz.web.app) or install the Android APK, all session, screen, passage, and loop events appear side-by-side in real-time.
+
+---
+
+## 🔗 Quick Console Links for Reviewers
+
+- 🔴 **[Firebase Analytics Realtime Dashboard](https://console.firebase.google.com/project/selahwordapp/analytics/realtime)**: Live map and minute-by-minute user activity.
+- 📈 **[Firebase Analytics Overview](https://console.firebase.google.com/project/selahwordapp/analytics/overview)**: 30-day active user trends, user engagement, and retention curves.
+- 🐞 **[Firebase DebugView](https://console.firebase.google.com/project/selahwordapp/analytics/debugview)**: Real-time, event-by-event stream for active debugging and test devices.
+- 🌐 **[Google Analytics 4 Admin](https://analytics.google.com/)**: Deep analytics breakdown across platform dimensions, browser families, and referrers.
+- 💌 **[Private Feedback Repository](https://github.com/njwandroid/selahfeedback/issues)**: Received user reflections and drawn screenshots.
+
+---
+
+## 🏷️ Standard User Properties
+
+Every event logged includes user properties to separate test traffic from real devotional listeners:
+
+| User Property | Values | Description |
+| :--- | :--- | :--- |
+| `k_debug_mode` | `"true"`, `"false"` | Identifies whether the app is running in debug mode or production. |
+| `marionette_driving` | `"true"`, `"false"` | Identifies whether an automated UI test driver (Marionette, Patrol, or Maestro) is operating the interface. |
+| `app_version` | `"0.3.1"`, `"0.4.0"` | Current client build semver. |
+| `platform` | `"web"`, `"android"`, `"ios"` | Operating system or client environment. |
+
+---
+
+## 📋 Core Event Catalog
+
+| Event Name | Parameters | Purpose |
+| :--- | :--- | :--- |
+| `app_open` | `platform`, `app_version` | Session start telemetry. |
+| `passage_selected` | `reference`, `translation`, `is_curated` | Measures which scripture passage was chosen for meditation. |
+| `repetition_knob_changed` | `count` (`1`, `3`, `7`, `-1`) | Tracks loop preferences (endless vs fixed repetitions). |
+| `playback_started` | `reference`, `duration_seconds` | Audio playback start and duration metrics. |
+| `playback_completed` | `reference`, `cycles_completed` | Measures whether the user listened through full meditative cycles. |
+| `feedback_submitted` | `sentiment` (`happy`, `neutral`, `sad`), `rating`, `has_screenshot` | Tracks satisfaction and feedback pipeline health. |
 
 ---
 
@@ -25,15 +84,15 @@ Selah implements real-time event tracking across Web and Mobile:
 
 ---
 
-## 🛠️ Enabling Real-Time Debugging on Android
+## 🛠️ Enabling Real-Time Debugging on Android (ADB)
 
-To enable Firebase DebugView on a physical device (e.g. Pixel 9a):
+To stream real-time events from an Android test device (e.g., Pixel 9a) directly to Firebase DebugView:
 
 ```bash
-# Enable analytics debug mode
+# 1. Enable analytics debug mode on the device
 adb shell setprop debug.firebase.analytics.app com.example.selah_prototype_audio_13sep2026
 
-# Monitor real-time event dispatch
+# 2. Monitor real-time event dispatch live in terminal
 adb logcat -v time -s FA FA-SVC
 ```
 
@@ -41,3 +100,11 @@ To turn off debug mode when finished:
 ```bash
 adb shell setprop debug.firebase.analytics.app .none.
 ```
+
+---
+
+## 🔗 Related Pages
+- [Data-Driven Ministry Insights (Non-Technical)](Data-Driven-Decisions-and-Insights)
+- [Firebase Hosting Preview Channels](Firebase-Hosting-Preview-Channels)
+- [Feedback Technical Architecture](Feedback-Technical-Architecture)
+- [Engineering Home](Engineering-Home)
