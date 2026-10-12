@@ -1,45 +1,46 @@
-# Welcome to the Selah Scripture Audio Meditation Wiki 🕊️
+# Welcome to Selah Scripture Audio Meditation 🕊️
 
-Welcome to the internal engineering, product, and collaborator wiki for **Selah Scripture Audio Meditation**!
+> *"Be still, and know that I am God."* — Psalm 46:10
 
-Selah is a contemplative Scripture audio meditation application built with **Flutter**, **Riverpod 3.0**, **API.Bible**, and **Firebase**.
-
----
-
-## 📚 Table of Contents & Guides
-
-### 1. [Firebase Hosting Preview Channels](Firebase-Hosting-Preview-Channels)
-Learn how to use ephemeral preview channels to test web builds and PWA updates on temporary URLs before promoting to live production users:
-- Command: `firebase hosting:channel:deploy <name>`
-- Production URL vs Preview URLs
-- Promotion to live via `firebase hosting:clone`
-
-### 2. [User Feedback & Private Pre-Triage Hub](User-Feedback-and-Private-Triage)
-Learn how user ratings, prayer reflections, and bug reports are gathered and triaged securely:
-- 3-Face Feedback Funnel (😊 Loving it, 😐 It is okay, 😞 Needs work)
-- Visual bug reporting via `BetterFeedback` (drawing on screenshots)
-- Private triage hub at [njwandroid/selahfeedback](https://github.com/njwandroid/selahfeedback)
-- Secure token management via Firebase Remote Config
-
-### 3. [Firebase Analytics & Telemetry](Firebase-Analytics-and-Telemetry)
-Architecture and verification guide for cross-platform analytics:
-- GA4 Measurement ID: `G-7LFS54TTFM`
-- Web real-time events via modern `dart:js_interop`
-- Android real-time debug mode via ADB logcat on Google Pixel 9a
-
-### 4. [Releases & Version Roadmap](Releases-and-Version-Roadmap)
-Comprehensive release history, SemVer milestones (`v0.3.0`, `v0.3.1`, `v0.4.0`), git commit hashes, and upcoming soft launch checklist.
-
-### 5. [Acoustic Calibration User Guide](Acoustic-Calibration-User-Guide)
-Step-by-step instructions for tuning audio timestamps, acoustic silence thresholds, and sentence-boundary clipping across translations.
-
-### 6. [WhisperX Timestamp Alignment ADR](WhisperX-Timestamp-Alignment-ADR)
-Architecture Decision Record outlining word- and verse-level alignment heuristics for Scripture meditation.
+Welcome to the central community wiki for **Selah**! Whether you are a believer helping us test the app, a ministry partner reviewing user reflections, or a software engineer building features, we are so glad you are here.
 
 ---
 
-## 🌐 Quick Links
-- **Live Production App**: [https://selahword.web.app](https://selahword.web.app)
-- **Preview Channel (v0.3.1)**: [https://selahword--preview-v0-3-1-a15pcecz.web.app](https://selahword--preview-v0-3-1-a15pcecz.web.app)
-- **Primary GitHub Repo**: [neiljaywarner/selah_prototype_audio_13sep2026](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026)
-- **Private Feedback Hub**: [njwandroid/selahfeedback](https://github.com/njwandroid/selahfeedback)
+## 📖 What is Selah?
+
+**Selah** is a contemplative mobile and web application created to help people pause, rest, and meditate deeply on God's Word throughout their day.
+
+Instead of rushing through chapters or skimming text, Selah lets you:
+- **Listen to calming, human-narrated Scripture** that speaks peace into your heart.
+- **Gently loop favorite verses** (1x, 3x, 7x, or endlessly) with quiet silence gaps between repetitions to pray and reflect.
+- **Experience beloved passages** like 1 Corinthians 13 (Love), Matthew 11 (Rest for the Weary), and Psalm 23 (The Lord is My Shepherd).
+
+---
+
+## 🧭 Where Would You Like to Go?
+
+Please choose the doorway that best fits your role:
+
+### 🌿 [Product, Ministry & Community Home](Product-and-Ministry-Home)
+*For friends, family, believers, testers, and prayer partners.*
+- Learn how our 3-face feedback and confidential prayer inbox work.
+- See our vision for peaceful Scripture meditation.
+- Zero technical jargon — just pure product and ministry guidance.
+
+### ⚙️ [Engineering & Architecture Home](Engineering-Home)
+*For developers, DevOps engineers, and technical contributors.*
+- System architecture, Flutter code structure, and Riverpod state management.
+- Firebase Hosting preview channels and CI/CD pipelines.
+- Audio timestamp alignment algorithms, telemetry, and security protocols.
+
+### 📋 [What to Review Tomorrow Night](Review-Guide-for-Tomorrow-Night)
+*For everyone testing our latest soft-launch candidate.*
+- Quick 10-minute checklist for testing audio, repetition, screen drawing, and translations.
+- Cross-linked to [GitHub Issue #92](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026/issues/92) and our master review guide.
+
+---
+
+## 🌐 Quick Test Links
+- **Staging Web Preview**: [Launch Selah Preview](https://selahword--preview-v0-3-1-a15pcecz.web.app) *(Safe for early testing)*
+- **Live Production Site**: [https://selahword.web.app](https://selahword.web.app)
+- **Primary Code Repository**: [neiljaywarner/selah_prototype_audio_13sep2026](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026)

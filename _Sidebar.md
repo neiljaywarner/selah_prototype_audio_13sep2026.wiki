@@ -1,17 +1,30 @@
 ### 🕊️ Selah Wiki Navigation
 
-- **[Home](Home)**
-- **[Firebase Hosting Previews](Firebase-Hosting-Preview-Channels)**
-- **[User Feedback & Private Triage](User-Feedback-and-Private-Triage)**
-- **[Firebase Analytics & Telemetry](Firebase-Analytics-and-Telemetry)**
-- **[Releases & Roadmap](Releases-and-Version-Roadmap)**
-- **[Acoustic Calibration Guide](Acoustic-Calibration-User-Guide)**
-- **[WhisperX Alignment ADR](WhisperX-Timestamp-Alignment-ADR)**
+**Overview**
+- [🏠 Welcome Home](Home)
+- [📋 Review Guide Tomorrow Night](Review-Guide-for-Tomorrow-Night)
 
 ---
 
-### 🔗 Quick Links
-- [Live Web App](https://selahword.web.app)
-- [Staging Preview Channel](https://selahword--preview-v0-3-1-a15pcecz.web.app)
+**🌿 Product & Ministry**
+- [Product & Ministry Home](Product-and-Ministry-Home)
+- [User Feedback & Prayer Triage](User-Feedback-and-Private-Triage)
+
+---
+
+**⚙️ Engineering & Architecture**
+- [Engineering Home](Engineering-Home)
+- [Firebase Hosting Previews](Firebase-Hosting-Preview-Channels)
+- [Feedback Technical Architecture](Feedback-Technical-Architecture)
+- [Firebase Analytics & Telemetry](Firebase-Analytics-and-Telemetry)
+- [Releases & Roadmap](Releases-and-Version-Roadmap)
+- [Acoustic Calibration Guide](Acoustic-Calibration-User-Guide)
+- [WhisperX Alignment ADR](WhisperX-Timestamp-Alignment-ADR)
+
+---
+
+**🔗 Quick Links**
+- [Staging Web Preview](https://selahword--preview-v0-3-1-a15pcecz.web.app)
+- [Live Production Site](https://selahword.web.app)
 - [GitHub Repository](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026)
-- [Private Feedback Hub](https://github.com/njwandroid/selahfeedback)
+- [Review Issue #92](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026/issues/92)
