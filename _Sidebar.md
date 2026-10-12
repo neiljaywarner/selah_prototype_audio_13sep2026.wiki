@@ -2,6 +2,7 @@
 
 **Overview**
 - [🏠 Welcome Home](Home)
+- [🏆 Soft Launch Checklist](Soft-Launch-Readiness-and-Checklist)
 - [📋 Review Guide Tomorrow Night](Review-Guide-for-Tomorrow-Night)
 
 ---
