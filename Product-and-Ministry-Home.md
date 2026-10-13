@@ -8,8 +8,8 @@ Welcome to the **Product, Ministry & Community** hub for Selah! This space is de
 
 ## 🕊️ What Makes Selah Unique?
 
-1. **Peaceful Human Narration**:
-   - Rather than robotic synthesized speech, Selah prioritizes warm, human narrator voices so Scripture can be received with reverence and peace.
+1. **Peaceful Human Narration & Natural Speech Engine**:
+   - Rather than robotic synthesized speech, Selah prioritizes warm human narrator voices. When on-demand audio streaming is unavailable (e.g. licensed NIV excerpts on web/mobile), Selah automatically switches to an optimized contemplative voice engine (Google Speech Services / Neural voices) calibrated at an unhurried prayerful tempo (pacing `0.44`/`0.46`, pitch `1.0`).
 2. **Repetition with Contemplative Silence**:
    - Users can loop a favorite passage (1x, 3x, 7x, or endlessly) with a soothing 4-second silence gap between repetitions, giving time to breathe and reflect in prayer.
 3. **Curated Passages for Healing & Encouragement**:

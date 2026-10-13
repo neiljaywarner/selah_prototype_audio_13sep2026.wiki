@@ -8,9 +8,9 @@ Welcome to the **Engineering Hub** for Selah Scripture Audio Meditation. This sp
 
 - **Framework**: Flutter 3.24+ (Web, iOS, Android)
 - **State Management**: Riverpod 3.0 (Feature-First architecture)
-- **Audio Engine**: `just_audio`, `just_audio_background`, `flutter_tts`
-- **Backend & Cloud**: Firebase Hosting, Cloud Firestore, Firebase Remote Config
-- **Telemetry**: Google Analytics 4 (`gtag.js` via `dart:js_interop`), native Android Firebase SDK
+- **Audio Engine**: `just_audio`, `just_audio_background`, `flutter_tts` (Contemplative pacing `0.44`/`0.46`, Google Speech Services / Neural voice selector)
+- **Backend & Cloud**: Firebase Hosting, Cloud Firestore, Firebase Remote Config (REST & Firestore mirror)
+- **Telemetry & Feedback**: Aptabase privacy-preserving analytics, PostHog, Doorbell.io, private GitHub issue dispatch (`njwandroid/selahfeedback`)
 
 ---
 
@@ -32,11 +32,12 @@ Python acoustic calibration engine and boundary tuning for Scripture verses.
 Architecture Decision Record for AI verse alignment and acoustic silence profiling.
 
 ### 6. [Releases & Version Roadmap](Releases-and-Version-Roadmap)
-Release history, SemVer tags (`v0.3.0`, `v0.3.1`), and soft-launch checklist.
+Release history, SemVer tags (`v0.3.0`, `v0.3.1 (1) Build 42`), and soft-launch checklist.
 
 ---
 
 ## 🔒 Governance & Security Baseline
-- **Zero Plaintext Secrets**: All keys passed at compile-time via `--dart-define` or dynamically from Firebase Remote Config.
+- **Zero Plaintext Secrets**: Under NO circumstances are API keys or secrets committed to git. All keys are loaded dynamically from Firebase Remote Config / Firestore, falling back to compile-time `--dart-define` where desired.
 - **Master Branch Quarantine**: Pushing to `master` is **strictly isolated** to this Wiki git repository (`selah_prototype_audio_13sep2026.wiki.git`).
-- **Ticket-Driven Commits**: Every change mapped to an issue `#<id>` and merged via pull request.
+- **Ticket-Driven Commits**: Every change mapped to an issue `#<id>` and merged via pull request (`feat/#<id>-<slug>`).
+- **100% Review Reply Guarantee**: All PR review comments (CodeRabbit and human) must receive an explicit threaded API reply (either documenting the resolution or providing a direct tracked GitHub issue link via `defer_comments_to_issues.py`).
