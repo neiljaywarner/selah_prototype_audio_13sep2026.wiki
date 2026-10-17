@@ -51,6 +51,17 @@ If you have 10–15 minutes to test the app tomorrow evening:
 
 ---
 
+## 💛 Join Our Volunteer Circle (Zero Technical Knowledge Needed!)
+
+We believe the sweetest ministry happens when ordinary people who love Jesus come together. If you'd like to help Selah bless more people, here are wonderful ways you can get involved:
+
+- **🎧 Contemplative Listening**: Listen while you walk, fold laundry, or pray. Tell us which verses brought comfort and which pacing felt right.
+- **🕊️ Passage Selection**: Help us plan upcoming collections (e.g. *Comfort in Grief*, *Scriptures for Sleep*, *Verses for Anxiety*).
+- **💌 Encouragement & Outreach**: Share Selah with your church small group, prayer partners, or friends who could use a quiet breath of God's Word.
+- **🙏 Prayer Support**: Join our circle of believers holding up Selah users in prayer every week.
+
+---
+
 ## 🔗 Related Pages
 - [Overall Welcome Home](Home)
 - [Data-Driven Decisions & Insights](Data-Driven-Decisions-and-Insights)

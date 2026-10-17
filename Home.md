@@ -40,6 +40,29 @@ Please choose the doorway that best fits your role:
 
 ---
 
+## 🤝 Heartfelt Ways to Volunteer (No Tech Skills Needed!)
+
+You don't need to know how to write code or understand software to be a vital part of the Selah family. Here are fun, gentle, and meaningful ways you can jump in and help:
+
+### 1. 🎧 Be a Listening Tester (The Best Job!)
+- Put on your favorite headphones, take a walk, or sit quietly on your couch.
+- Listen to a Scripture passage like 1 Corinthians 13 or Psalm 23.
+- Tell us how it felt! Did the silence pause feel peaceful? Did the narrator's voice comfort you? You can simply tap the **Prayer & Feedback** button in the app and pick a face: 😊 *Loving it*, 💡 *Suggestion*, or 🛠️ *Needs work*.
+
+### 2. 📝 Passage & Theme Planning
+- Have beloved Scripture verses that helped you through anxiety, grief, celebration, or waiting on the Lord?
+- Help us choose and curate upcoming passages! Share themes (like *Peace in the Storm*, *Morning Gratitude*, or *Bedtime Comfort*) that you'd love to see in Selah.
+
+### 3. 📣 Spread the Word & Share the Peace
+- Know a friend going through a tough season, a college student needing rest, or an elderly family member who loves hearing the Bible read aloud?
+- Share the web link (`https://selahword.web.app`) or invite them to try the app. Your personal word of encouragement means everything.
+
+### 4. 🙏 Prayer Warriors & Encouragers
+- Lift up the listeners who open the app every day seeking God's peace.
+- Pray for wisdom, clarity, and protection over our small team as we build tools that honor Scripture and point hearts to Jesus.
+
+---
+
 ## 🌐 Quick Test Links
 - **Staging Web Preview**: [Launch Selah Preview](https://selahword--preview-v0-3-1-a15pcecz.web.app) *(Safe for early testing)*
 - **Live Production Site**: [https://selahword.web.app](https://selahword.web.app)
