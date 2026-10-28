@@ -18,6 +18,7 @@
 
 **⚙️ Engineering & Architecture**
 - [Engineering Home](Engineering-Home)
+- [Audio Platform Matrix: Web vs PWA vs APK](Audio-Architecture-Platform-Matrix-Web-vs-PWA-vs-APK)
 - [Firebase Hosting Previews](Firebase-Hosting-Preview-Channels)
 - [Feedback Technical Architecture](Feedback-Technical-Architecture)
 - [Firebase Analytics & Telemetry](Firebase-Analytics-and-Telemetry)
