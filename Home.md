@@ -31,6 +31,7 @@ Please choose the doorway that best fits your role:
 *For developers, DevOps engineers, and technical contributors.*
 - System architecture, Flutter code structure, and Riverpod state management.
 - Firebase Hosting preview channels and CI/CD pipelines.
+- [Publishing to the App Stores (AI, MCP, and skills)](Publishing-to-App-Stores-(AI-MCP-Skills)).
 - Audio timestamp alignment algorithms, telemetry, and security protocols.
 
 ### 📋 [What to Review Tomorrow Night](Review-Guide-for-Tomorrow-Night)

@@ -19,6 +19,9 @@ Welcome to the **Engineering Hub** for Selah Scripture Audio Meditation. This sp
 ### 1. [Firebase Hosting Preview Channels](Firebase-Hosting-Preview-Channels)
 Ephemeral web preview channels (`firebase hosting:channel:deploy <name>`) for testing builds before touching production.
 
+### 1b. [Publishing to the App Stores (AI, MCP, and skills)](Publishing-to-App-Stores-(AI-MCP-Skills))
+What fastlane, Codemagic, Xcode Cloud, and community store MCP servers can and cannot do for `app.selahword.audio`. Production review stays a human step.
+
 ### 2. [Feedback Technical Architecture](Feedback-Technical-Architecture)
 Cloud Firestore, Doorbell.io, and private GitHub issue dispatch pipelines with secure token injection.
 

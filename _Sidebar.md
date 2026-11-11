@@ -20,6 +20,7 @@
 - [Engineering Home](Engineering-Home)
 - [Audio Platform Matrix: Web vs PWA vs APK](Audio-Architecture-Platform-Matrix-Web-vs-PWA-vs-APK)
 - [Firebase Hosting Previews](Firebase-Hosting-Preview-Channels)
+- [Publishing to the App Stores](Publishing-to-App-Stores-(AI-MCP-Skills))
 - [Feedback Technical Architecture](Feedback-Technical-Architecture)
 - [Firebase Analytics & Telemetry](Firebase-Analytics-and-Telemetry)
 - [Releases & Roadmap](Releases-and-Version-Roadmap)
