@@ -79,3 +79,46 @@ An agent must not click through these, and no API key removes them.
 - `match`'s git repo plus `MATCH_PASSWORD` is the signing identity. Losing the password means new certs.
 - Community MCP servers change or get archived. Pin a commit. Prefer the official API through fastlane when the MCP and the lane disagree.
 - A tool named `android_upload_to_production` or `release_ios` will do that if the model calls it. The default lane for Selah is internal or TestFlight, and production is a separate, explicit Neil approval.
+
+## Fastlane vs GitHub Actions vs Codemagic and named scripts (rps, derry, merry, sip)
+
+Follow-up research, 10 Nov 2026 (America/Chicago), for Selah's actual setup: solo Flutter, Android first, package `app.selahword.audio`, no Xcode on this Mac, already on GitHub and Firebase App Distribution, with AI agents in the loop. This section does not change the rules above. The first Play upload, developer accounts, store review, and production submit still need Neil.
+
+### What each release tool actually is
+
+These are different layers, not three interchangeable CI products. Fastlane is the automation library. GitHub Actions and Codemagic are places that can run a build.
+
+| Tool | Role | What it realistically saves | What it still cannot do |
+| --- | --- | --- | --- |
+| [fastlane](https://docs.fastlane.tools/actions/supply/) | Open-source release script (Ruby). Latest gem observed: 2.241.2 (26 Oct 2026 on [RubyGems](https://rubygems.org/gems/fastlane/versions/2.241.2)). Actively maintained. | **Play:** `supply` / `upload_to_play_store` uploads an AAB/APK, listings, screenshots, changelogs, track (`internal` / `alpha` / `beta` / `production`), staged rollout, and track promotion. **iOS, once a Mac exists:** `match`, `gym`, `pilot`, and `deliver`, with [App Store Connect API keys](https://docs.fastlane.tools/app-store-connect-api/) so most lanes avoid Apple ID + 2FA. | It is not a CI host and does not give you a Mac. The first Play binary must still be uploaded by hand. There is no official fastlane MCP. The [AGENTS.md](https://github.com/fastlane/fastlane/pull/30334) added in Oct 2026 is for contributing to fastlane itself, not for shipping Selah. A [May 2025 request](https://github.com/fastlane/fastlane/discussions/29569) for an official MCP had no replies. Community wrappers such as [lyderdev/fastlane-mcp-server](https://github.com/lyderdev/fastlane-mcp-server) still need a local or CI fastlane install (and a Mac for iOS). |
+| [GitHub Actions](https://docs.github.com/en/billing/reference/actions-runner-pricing) | CI already in this repo. Official [GitHub MCP](https://github.com/github/github-mcp-server/) can list workflows and runs, read logs, and trigger, rerun, or cancel a `workflow_dispatch` job. | Android release builds and `fastlane supply` can run on Linux at $0.006/min. Included compute on GitHub Free is [$12/month](https://docs.github.com/en/billing/reference/product-usage-included) (about 2,000 Linux minutes, or about 193 standard macOS minutes at $0.062/min). An agent can start a workflow and read the result without a store MCP. | It does not talk to Play or App Store Connect by itself. iOS still needs a `macos-latest` runner and signing setup you maintain. macOS minutes are expensive compared with Linux. |
+| [Codemagic](https://codemagic.io/pricing/) | Flutter-first cloud build farm. Official [REST API](https://docs.codemagic.io/rest-api/codemagic-rest-api/) and [codemagic-cli-tools](https://docs.codemagic.io/knowledge-codemagic/codemagic-cli-tools/) can publish to Play and App Store Connect without fastlane. Free plan: 500 macOS M2 minutes/month, then $0.095/min (M4 $0.114; Linux/Windows $0.045). | A Mac in the cloud. [Automatic iOS signing](https://docs.codemagic.io/flutter-code-signing/ios-code-signing/) can create certs and profiles from an App Store Connect API key without a local Xcode install. Play and TestFlight/App Store publish can be configured in `codemagic.yaml` or the Flutter workflow editor. | **No official MCP** was found on Codemagic's site. Community servers such as [musictechlab/mcp-codemagic](https://github.com/musictechlab/mcp-codemagic) wrap the REST API (a 10 Jun 2026 post says they built it because no official server existed). The first Play upload is still manual, same as fastlane. |
+
+There is still no official Google Play MCP ([open request](https://github.com/google/mcp/issues/18) on google/mcp, created 21 Jan 2026) and no official App Store Connect MCP. Apple's documented MCP path is [Xcode mcpbridge](https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode), not the App Store Connect API.
+
+### Recommendation for this stack
+
+1. Keep Firebase App Distribution for testers. Do not add Codemagic only to get an MCP; GitHub already has an official one that can trigger and inspect builds.
+2. When Neil approves a Play internal upload: run fastlane `supply` from GitHub Actions on Linux, internal track only, credentials in Actions secrets. Same first-upload and "never production unless Neil starts that workflow" rules as the section above.
+3. When iOS is actually in scope: use Codemagic (or accept GitHub Actions macOS cost) for signing and IPA builds. Fastlane's iOS lanes are still useful *inside* that Mac builder; they cannot run on this machine today.
+4. For named local/CI scripts, prefer `sip` over unmaintained `derry`. Tracked in [#266](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026/issues/266). `rps` is a fine shortcut if we only want `rps test` / `rps build android`. `sip` is the one built for agents (`sip mcp`, `sip ai`, `--json`). Skip [Melos](https://pub.dev/packages/melos) until this repo is a monorepo.
+
+### Named script runners (not store publishers)
+
+`rps` is Run Pubspec Scripts. `derry` is the older Dart npm-scripts analogue, not a more agentic release tool. Dates below are pub.dev publish times, converted to America/Chicago.
+
+| Package | Latest observed | Published | Notes |
+| --- | --- | --- | --- |
+| [rps](https://pub.dev/packages/rps) | 0.10.1 | 13 Apr 2026, 5:10 AM America/Chicago | Scripts in `pubspec.yaml` or `rps.yaml`. Nesting (`rps build android`), `$before` / `$after` hooks, platform keys (`$windows` / `$linux` / `$macos` / `$default`), positional `${0}`. Useful, but no MCP or agent skills were found. Maintenance is bursty (0.9.1 was 2 Oct 2024, then an 18-month gap). |
+| [derry](https://pub.dev/packages/derry) | 1.5.0 | 4 Feb 2023, 1:38 PM America/Chicago | **Unmaintained.** Scripts in `pubspec.yaml` or `derry.yaml`, list commands, name-based `pre*` / `post*` hooks, `$` references. Not more agentic than rps. Do not adopt it. |
+| [merry](https://pub.dev/packages/merry) | 2.5.0 | 10 Oct 2026, 4:23 AM America/Chicago | Maintained fork of derry. Same script format; CLI is `merry`. Adds platform keys, positional args, workdirs, aliases, and VS Code task export. Use this only if we specifically want derry syntax. |
+| [sip_cli](https://pub.dev/packages/sip_cli) | 0.20.1 | 3 Nov 2026, 2:37 PM America/Chicago | The agent-safe option. `sip mcp` exposes `list_scripts`, `dry_run`, `run_script` (declared scripts only; the tool is marked destructive), and `validate`. `sip ai cursor` / `sip ai agents` write assistant reference files. `--json` on list, dry-run, test, and validate. Proposed for Selah (test, analyze, Android apk/appbundle, Maestro, Firebase **preview** deploy — never production). |
+| [melos](https://pub.dev/packages/melos) | 8.10.1 | 6 Nov 2026, 6:54 AM America/Chicago | Monorepo tool with `melos run`. Overkill for a single-app repo. |
+
+### Sources for this follow-up
+
+- [fastlane supply](https://docs.fastlane.tools/actions/supply/), [App Store Connect API keys](https://docs.fastlane.tools/app-store-connect-api/), [RubyGems 2.241.2](https://rubygems.org/gems/fastlane/versions/2.241.2), [AGENTS.md PR](https://github.com/fastlane/fastlane/pull/30334), [MCP idea thread](https://github.com/fastlane/fastlane/discussions/29569)
+- [GitHub Actions runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing), [included usage](https://docs.github.com/en/billing/reference/product-usage-included), [github-mcp-server](https://github.com/github/github-mcp-server/)
+- [Codemagic pricing](https://codemagic.io/pricing/), [REST API](https://docs.codemagic.io/rest-api/codemagic-rest-api/), [CLI tools](https://docs.codemagic.io/knowledge-codemagic/codemagic-cli-tools/), [iOS signing](https://docs.codemagic.io/flutter-code-signing/ios-code-signing/), [Play publishing](https://docs.codemagic.io/flutter-publishing/publishing-to-google-play/)
+- [google/mcp#18](https://github.com/google/mcp/issues/18), [Apple App Store Connect API](https://developer.apple.com/app-store-connect/api/), [Xcode mcpbridge](https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode)
+- [rps](https://pub.dev/packages/rps), [derry](https://pub.dev/packages/derry), [merry](https://pub.dev/packages/merry), [sip_cli](https://pub.dev/packages/sip_cli), [melos](https://pub.dev/packages/melos)
