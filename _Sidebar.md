@@ -34,3 +34,5 @@
 - [Live Production Site](https://selahword.web.app)
 - [GitHub Repository](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026)
 - [Review Issue #92](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026/issues/92)
+
+- [[Mary Memorizer & Mike Meditator UX Guide|Personas-Mary-Memorizer-and-Mike-Meditator]]

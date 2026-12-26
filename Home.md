@@ -68,3 +68,5 @@ You don't need to know how to write code or understand software to be a vital pa
 - **Staging Web Preview**: [Launch Selah Preview](https://selahword--preview-v0-3-1-a15pcecz.web.app) *(Safe for early testing)*
 - **Live Production Site**: [https://selahword.web.app](https://selahword.web.app)
 - **Primary Code Repository**: [neiljaywarner/selah_prototype_audio_13sep2026](https://github.com/neiljaywarner/selah_prototype_audio_13sep2026)
+
+- [Mary Memorizer & Mike Meditator UX Guide](Personas-Mary-Memorizer-and-Mike-Meditator)
